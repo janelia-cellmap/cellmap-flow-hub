@@ -4,259 +4,275 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>CellMapFlow Hub - Component Registry</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
     <link rel="stylesheet" href="style.css">
 </head>
-<body>
-    <header class="header">
-        <div class="container">
-            <h1>🧬 CellMapFlow Hub</h1>
-            <p>Community-driven component registry for CellMapFlow inference pipelines</p>
+<body class="bg-dark text-light">
+    <!-- GitHub Style Header -->
+    <div class="app-header">
+        <div class="app-logo">
+            <img src="https://raw.githubusercontent.com/janelia-cellmap/cellmap-flow/refs/heads/main/img/CMFLOW_dark.png"
+                alt="CellMap Flow Hub" />
+            <span style="margin-left: 12px; font-size: 16px; font-weight: 500;">Hub</span>
         </div>
-    </header>
-
-    <nav class="navbar">
-        <div class="container">
-            <a href="index.html" class="logo">Hub</a>
-            <div class="search-box">
+        <div class="app-actions">
+            <div style="display: flex; gap: 12px; align-items: center;">
                 <input type="text" id="searchInput" placeholder="Search components..." class="search-input">
-                <button onclick="performSearch()" class="search-btn">🔍</button>
+                <button onclick="performSearch()" class="action-btn">🔍</button>
             </div>
         </div>
-    </nav>
+    </div>
 
-    <main class="container">
-        <section class="stats">
-            <div class="stat-card">
-                <h3>16</h3>
-                <p>Total Components</p>
+    <div class="content-area">
+        <div class="main-content">
+            <!-- Stats Section -->
+            <div class="stats-section">
+                <div class="stat-item">
+                    <div class="stat-number">16</div>
+                    <div class="stat-label">Components</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">6</div>
+                    <div class="stat-label">Normalizers</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">8</div>
+                    <div class="stat-label">Postprocessors</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">1</div>
+                    <div class="stat-label">Models</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">1</div>
+                    <div class="stat-label">Pipelines</div>
+                </div>
             </div>
-            <div class="stat-card">
-                <h3>6</h3>
-                <p>Normalizers</p>
-            </div>
-            <div class="stat-card">
-                <h3>8</h3>
-                <p>Postprocessors</p>
-            </div>
-            <div class="stat-card">
-                <h3>1</h3>
-                <p>Models</p>
-            </div>
-            <div class="stat-card">
-                <h3>1</h3>
-                <p>Pipelines</p>
-            </div>
-        </section>
 
-        <div id="searchResults" style="display:none;" class="search-results">
-            <h2>Search Results</h2>
-            <div id="resultsContainer"></div>
-        </div>
+            <div id="searchResults" style="display:none;" class="search-results-container">
+                <h2 style="margin-bottom: 20px;">Search Results</h2>
+                <div id="resultsContainer" class="components-list"></div>
+            </div>
 
-        <div id="componentsView">
-            
-        <section class="component-section">
+            <div id="componentsView">
+                
+    <div class="component-section">
+        <div class="section-header">
             <h2>📥 Normalizers</h2>
-            <p class="section-description">Input normalization components</p>
-            <div class="components-grid" id="normalizers-grid">
-
-                <div class="component-card" onclick="viewComponent('normalizers_dilate')">
+            <p class="section-desc">Input normalization components</p>
+        </div>
+        <div class="components-list" id="normalizers-grid">
+            <div class="component-item" onclick="viewComponent('normalizers_dilate')">
+                <div class="component-header">
                     <h3>Dilate</h3>
-                    <p class="version">v1.0.0</p>
-                    <p class="description">Morphological dilation operation using a cube-shaped structuring element</p>
-                    <div class="tags">
-                        <span class="tag">normalization</span> <span class="tag">morphology</span> <span class="tag">dilation</span>
-                    </div>
-                    <p class="author">By CellMapFlow Team</p>
+                    <span class="component-version">v1.0.0</span>
                 </div>
-
-                <div class="component-card" onclick="viewComponent('normalizers_euclidean_distance')">
+                <p class="component-description">Morphological dilation operation using a cube-shaped structuring element</p>
+                <div class="component-footer">
+                    <div class="component-tags"><span class="component-tag">normalization</span> <span class="component-tag">morphology</span></div>
+                    <div class="component-author">By CellMapFlow Team</div>
+                </div>
+            </div>
+            <div class="component-item" onclick="viewComponent('normalizers_euclidean_distance')">
+                <div class="component-header">
                     <h3>Euclidean Distance</h3>
-                    <p class="version">v1.0.0</p>
-                    <p class="description">Euclidean Distance Transform or Signed Distance Function with optional activation</p>
-                    <div class="tags">
-                        <span class="tag">normalization</span> <span class="tag">distance-transform</span> <span class="tag">edt</span>
-                    </div>
-                    <p class="author">By CellMapFlow Team</p>
+                    <span class="component-version">v1.0.0</span>
                 </div>
-
-                <div class="component-card" onclick="viewComponent('normalizers_lambda_normalizer')">
+                <p class="component-description">Euclidean Distance Transform or Signed Distance Function with optional activation</p>
+                <div class="component-footer">
+                    <div class="component-tags"><span class="component-tag">normalization</span> <span class="component-tag">distance-transform</span></div>
+                    <div class="component-author">By CellMapFlow Team</div>
+                </div>
+            </div>
+            <div class="component-item" onclick="viewComponent('normalizers_lambda_normalizer')">
+                <div class="component-header">
                     <h3>Lambda Normalizer</h3>
-                    <p class="version">v1.0.0</p>
-                    <p class="description">Apply custom normalization using a lambda expression</p>
-                    <div class="tags">
-                        <span class="tag">normalization</span> <span class="tag">custom</span> <span class="tag">lambda</span>
-                    </div>
-                    <p class="author">By CellMapFlow Team</p>
+                    <span class="component-version">v1.0.0</span>
                 </div>
-
-                <div class="component-card" onclick="viewComponent('normalizers_minmax_normalizer')">
+                <p class="component-description">Apply custom normalization using a lambda expression</p>
+                <div class="component-footer">
+                    <div class="component-tags"><span class="component-tag">normalization</span> <span class="component-tag">custom</span></div>
+                    <div class="component-author">By CellMapFlow Team</div>
+                </div>
+            </div>
+            <div class="component-item" onclick="viewComponent('normalizers_minmax_normalizer')">
+                <div class="component-header">
                     <h3>MinMax Normalizer</h3>
-                    <p class="version">v1.0.0</p>
-                    <p class="description">Clips values to a range and normalizes to [0, 1] with optional inversion</p>
-                    <div class="tags">
-                        <span class="tag">normalization</span> <span class="tag">scaling</span> <span class="tag">minmax</span>
-                    </div>
-                    <p class="author">By CellMapFlow Team</p>
+                    <span class="component-version">v1.0.0</span>
                 </div>
-
-                <div class="component-card" onclick="viewComponent('normalizers_standard_normalizer')">
+                <p class="component-description">Clips values to a range and normalizes to [0, 1] with optional inversion</p>
+                <div class="component-footer">
+                    <div class="component-tags"><span class="component-tag">normalization</span> <span class="component-tag">scaling</span></div>
+                    <div class="component-author">By CellMapFlow Team</div>
+                </div>
+            </div>
+            <div class="component-item" onclick="viewComponent('normalizers_standard_normalizer')">
+                <div class="component-header">
                     <h3>Standard Normalizer</h3>
-                    <p class="version">v1.0.0</p>
-                    <p class="description">Standard normalization with clipping and scaling for image data</p>
-                    <div class="tags">
-                        <span class="tag">normalization</span> <span class="tag">preprocessing</span> <span class="tag">standard</span>
-                    </div>
-                    <p class="author">By CellMapFlow Team</p>
+                    <span class="component-version">v1.0.0</span>
                 </div>
-
-                <div class="component-card" onclick="viewComponent('normalizers_zscore_normalizer')">
+                <p class="component-description">Standard normalization with clipping and scaling for image data</p>
+                <div class="component-footer">
+                    <div class="component-tags"><span class="component-tag">normalization</span> <span class="component-tag">preprocessing</span></div>
+                    <div class="component-author">By CellMapFlow Team</div>
+                </div>
+            </div>
+            <div class="component-item" onclick="viewComponent('normalizers_zscore_normalizer')">
+                <div class="component-header">
                     <h3>Z-Score Normalizer</h3>
-                    <p class="version">v1.0.0</p>
-                    <p class="description">Standardization using z-score normalization (x - mean) / std</p>
-                    <div class="tags">
-                        <span class="tag">normalization</span> <span class="tag">standardization</span> <span class="tag">zscore</span>
-                    </div>
-                    <p class="author">By CellMapFlow Team</p>
+                    <span class="component-version">v1.0.0</span>
                 </div>
-
+                <p class="component-description">Standardization using z-score normalization (x - mean) / std</p>
+                <div class="component-footer">
+                    <div class="component-tags"><span class="component-tag">normalization</span> <span class="component-tag">standardization</span></div>
+                    <div class="component-author">By CellMapFlow Team</div>
+                </div>
             </div>
-        </section>
+        </div>
+    </div>
 
-        <section class="component-section">
+    <div class="component-section">
+        <div class="section-header">
             <h2>📤 Postprocessors</h2>
-            <p class="section-description">Output post-processing components</p>
-            <div class="components-grid" id="postprocessors-grid">
-
-                <div class="component-card" onclick="viewComponent('postprocessors_affinity_postprocessor')">
+            <p class="section-desc">Output post-processing components</p>
+        </div>
+        <div class="components-list" id="postprocessors-grid">
+            <div class="component-item" onclick="viewComponent('postprocessors_affinity_postprocessor')">
+                <div class="component-header">
                     <h3>Affinity Postprocessor</h3>
-                    <p class="version">v1.0.0</p>
-                    <p class="description">Watershed segmentation using affinities with boundary filtering</p>
-                    <div class="tags">
-                        <span class="tag">postprocessing</span> <span class="tag">segmentation</span> <span class="tag">affinity</span>
-                    </div>
-                    <p class="author">By CellMapFlow Team</p>
+                    <span class="component-version">v1.0.0</span>
                 </div>
-
-                <div class="component-card" onclick="viewComponent('postprocessors_channel_selection')">
+                <p class="component-description">Watershed segmentation using affinities with boundary filtering</p>
+                <div class="component-footer">
+                    <div class="component-tags"><span class="component-tag">postprocessing</span> <span class="component-tag">segmentation</span></div>
+                    <div class="component-author">By CellMapFlow Team</div>
+                </div>
+            </div>
+            <div class="component-item" onclick="viewComponent('postprocessors_channel_selection')">
+                <div class="component-header">
                     <h3>Channel Selection</h3>
-                    <p class="version">v1.0.0</p>
-                    <p class="description">Select specific channels from multi-channel output</p>
-                    <div class="tags">
-                        <span class="tag">postprocessing</span> <span class="tag">channels</span> <span class="tag">selection</span>
-                    </div>
-                    <p class="author">By CellMapFlow Team</p>
+                    <span class="component-version">v1.0.0</span>
                 </div>
-
-                <div class="component-card" onclick="viewComponent('postprocessors_default_postprocessor')">
+                <p class="component-description">Select specific channels from multi-channel output</p>
+                <div class="component-footer">
+                    <div class="component-tags"><span class="component-tag">postprocessing</span> <span class="component-tag">channels</span></div>
+                    <div class="component-author">By CellMapFlow Team</div>
+                </div>
+            </div>
+            <div class="component-item" onclick="viewComponent('postprocessors_default_postprocessor')">
+                <div class="component-header">
                     <h3>Default Postprocessor</h3>
-                    <p class="version">v1.0.0</p>
-                    <p class="description">Clips values and scales to uint8 range for visualization</p>
-                    <div class="tags">
-                        <span class="tag">postprocessing</span> <span class="tag">visualization</span> <span class="tag">scaling</span>
-                    </div>
-                    <p class="author">By CellMapFlow Team</p>
+                    <span class="component-version">v1.0.0</span>
                 </div>
-
-                <div class="component-card" onclick="viewComponent('postprocessors_instance_segmentation')">
+                <p class="component-description">Clips values and scales to uint8 range for visualization</p>
+                <div class="component-footer">
+                    <div class="component-tags"><span class="component-tag">postprocessing</span> <span class="component-tag">visualization</span></div>
+                    <div class="component-author">By CellMapFlow Team</div>
+                </div>
+            </div>
+            <div class="component-item" onclick="viewComponent('postprocessors_instance_segmentation')">
+                <div class="component-header">
                     <h3>Instance Segmentation</h3>
-                    <p class="version">v1.0.0</p>
-                    <p class="description">Post-processing for instance segmentation with connected components analysis</p>
-                    <div class="tags">
-                        <span class="tag">postprocessing</span> <span class="tag">segmentation</span> <span class="tag">instance</span>
-                    </div>
-                    <p class="author">By CellMapFlow Team</p>
+                    <span class="component-version">v1.0.0</span>
                 </div>
-
-                <div class="component-card" onclick="viewComponent('postprocessors_label_postprocessor')">
+                <p class="component-description">Post-processing for instance segmentation with connected components analysis</p>
+                <div class="component-footer">
+                    <div class="component-tags"><span class="component-tag">postprocessing</span> <span class="component-tag">segmentation</span></div>
+                    <div class="component-author">By CellMapFlow Team</div>
+                </div>
+            </div>
+            <div class="component-item" onclick="viewComponent('postprocessors_label_postprocessor')">
+                <div class="component-header">
                     <h3>Label Postprocessor</h3>
-                    <p class="version">v1.0.0</p>
-                    <p class="description">Connected component labeling to assign unique IDs to segmented regions</p>
-                    <div class="tags">
-                        <span class="tag">postprocessing</span> <span class="tag">segmentation</span> <span class="tag">labeling</span>
-                    </div>
-                    <p class="author">By CellMapFlow Team</p>
+                    <span class="component-version">v1.0.0</span>
                 </div>
-
-                <div class="component-card" onclick="viewComponent('postprocessors_lambda_postprocessor')">
+                <p class="component-description">Connected component labeling to assign unique IDs to segmented regions</p>
+                <div class="component-footer">
+                    <div class="component-tags"><span class="component-tag">postprocessing</span> <span class="component-tag">segmentation</span></div>
+                    <div class="component-author">By CellMapFlow Team</div>
+                </div>
+            </div>
+            <div class="component-item" onclick="viewComponent('postprocessors_lambda_postprocessor')">
+                <div class="component-header">
                     <h3>Lambda Postprocessor</h3>
-                    <p class="version">v1.0.0</p>
-                    <p class="description">Apply custom post-processing using a lambda expression</p>
-                    <div class="tags">
-                        <span class="tag">postprocessing</span> <span class="tag">custom</span> <span class="tag">lambda</span>
-                    </div>
-                    <p class="author">By CellMapFlow Team</p>
+                    <span class="component-version">v1.0.0</span>
                 </div>
-
-                <div class="component-card" onclick="viewComponent('postprocessors_morton_segmentation_relabeling')">
+                <p class="component-description">Apply custom post-processing using a lambda expression</p>
+                <div class="component-footer">
+                    <div class="component-tags"><span class="component-tag">postprocessing</span> <span class="component-tag">custom</span></div>
+                    <div class="component-author">By CellMapFlow Team</div>
+                </div>
+            </div>
+            <div class="component-item" onclick="viewComponent('postprocessors_morton_segmentation_relabeling')">
+                <div class="component-header">
                     <h3>Morton Segmentation Relabeling</h3>
-                    <p class="version">v1.0.0</p>
-                    <p class="description">Relabel segmentation based on Morton order for improved continuity across blocks</p>
-                    <div class="tags">
-                        <span class="tag">postprocessing</span> <span class="tag">segmentation</span> <span class="tag">blockwise</span>
-                    </div>
-                    <p class="author">By CellMapFlow Team</p>
+                    <span class="component-version">v1.0.0</span>
                 </div>
-
-                <div class="component-card" onclick="viewComponent('postprocessors_threshold_postprocessor')">
+                <p class="component-description">Relabel segmentation based on Morton order for improved continuity across blocks</p>
+                <div class="component-footer">
+                    <div class="component-tags"><span class="component-tag">postprocessing</span> <span class="component-tag">segmentation</span></div>
+                    <div class="component-author">By CellMapFlow Team</div>
+                </div>
+            </div>
+            <div class="component-item" onclick="viewComponent('postprocessors_threshold_postprocessor')">
+                <div class="component-header">
                     <h3>Threshold Postprocessor</h3>
-                    <p class="version">v1.0.0</p>
-                    <p class="description">Binary thresholding to create segmentation masks</p>
-                    <div class="tags">
-                        <span class="tag">postprocessing</span> <span class="tag">segmentation</span> <span class="tag">threshold</span>
-                    </div>
-                    <p class="author">By CellMapFlow Team</p>
+                    <span class="component-version">v1.0.0</span>
                 </div>
-
+                <p class="component-description">Binary thresholding to create segmentation masks</p>
+                <div class="component-footer">
+                    <div class="component-tags"><span class="component-tag">postprocessing</span> <span class="component-tag">segmentation</span></div>
+                    <div class="component-author">By CellMapFlow Team</div>
+                </div>
             </div>
-        </section>
+        </div>
+    </div>
 
-        <section class="component-section">
+    <div class="component-section">
+        <div class="section-header">
             <h2>🤖 Models</h2>
-            <p class="section-description">Machine learning models</p>
-            <div class="components-grid" id="models-grid">
-
-                <div class="component-card" onclick="viewComponent('models_example_model')">
+            <p class="section-desc">Machine learning models</p>
+        </div>
+        <div class="components-list" id="models-grid">
+            <div class="component-item" onclick="viewComponent('models_example_model')">
+                <div class="component-header">
                     <h3>Example Model</h3>
-                    <p class="version">v1.0.0</p>
-                    <p class="description">A placeholder model for demonstrating CellMapFlow hub integration</p>
-                    <div class="tags">
-                        <span class="tag">example</span> <span class="tag">segmentation</span> <span class="tag">tutorial</span>
-                    </div>
-                    <p class="author">By CellMapFlow Team</p>
+                    <span class="component-version">v1.0.0</span>
                 </div>
-
+                <p class="component-description">A placeholder model for demonstrating CellMapFlow hub integration</p>
+                <div class="component-footer">
+                    <div class="component-tags"><span class="component-tag">example</span> <span class="component-tag">segmentation</span></div>
+                    <div class="component-author">By CellMapFlow Team</div>
+                </div>
             </div>
-        </section>
+        </div>
+    </div>
 
-        <section class="component-section">
+    <div class="component-section">
+        <div class="section-header">
             <h2>🔄 Pipelines</h2>
-            <p class="section-description">Pre-built pipeline templates</p>
-            <div class="components-grid" id="pipelines-grid">
-
-                <div class="component-card" onclick="viewComponent('pipelines_basic_segmentation')">
+            <p class="section-desc">Pre-built pipeline templates</p>
+        </div>
+        <div class="components-list" id="pipelines-grid">
+            <div class="component-item" onclick="viewComponent('pipelines_basic_segmentation')">
+                <div class="component-header">
                     <h3>Basic Segmentation Pipeline</h3>
-                    <p class="version">v1.0.0</p>
-                    <p class="description">Simple pipeline for basic segmentation tasks with normalization, model inference, and instance segmentation</p>
-                    <div class="tags">
-                        <span class="tag">segmentation</span> <span class="tag">pipeline</span> <span class="tag">basic</span>
-                    </div>
-                    <p class="author">By CellMapFlow Team</p>
+                    <span class="component-version">v1.0.0</span>
                 </div>
+                <p class="component-description">Simple pipeline for basic segmentation tasks with normalization, model inference, and instance segmentation</p>
+                <div class="component-footer">
+                    <div class="component-tags"><span class="component-tag">segmentation</span> <span class="component-tag">pipeline</span></div>
+                    <div class="component-author">By CellMapFlow Team</div>
+                </div>
+            </div>
+        </div>
+    </div>
 
             </div>
-        </section>
-
         </div>
-    </main>
+    </div>
 
-    <footer class="footer">
-        <div class="container">
-            <p>CellMapFlow Hub • Generated 2026-02-05 20:19:49 UTC</p>
-            <p><a href="https://github.com/cellmap/cellmap_flow_hub">View on GitHub</a></p>
-        </div>
-    </footer>
-
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     <script src="search.js"></script>
 </body>
 </html>

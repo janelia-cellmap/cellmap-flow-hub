@@ -12,6 +12,14 @@ document.addEventListener('DOMContentLoaded', function() {
                 performSearch();
             }
         });
+        searchInput.addEventListener('input', function() {
+            if (this.value.length > 0) {
+                performSearch();
+            } else {
+                document.getElementById('searchResults').style.display = 'none';
+                document.getElementById('componentsView').style.display = 'block';
+            }
+        });
     }
 });
 
@@ -19,7 +27,6 @@ function loadComponents() {
     fetch('data.json')
         .then(response => response.json())
         .then(data => {
-            // Flatten components for search
             for (const type in data) {
                 if (Array.isArray(data[type])) {
                     allComponents = allComponents.concat(data[type]);
@@ -63,17 +70,21 @@ function displaySearchResults(results, query) {
         return;
     }
     
-    let html = `<p>Found ${results.length} component(s)</p><div class="components-grid">`;
+    let html = `<div class="components-list">`;
     
     results.forEach(comp => {
-        const tags = comp.tags ? comp.tags.slice(0, 3).map(t => `<span class="tag">${t}</span>`).join('') : '';
+        const tags = comp.tags ? comp.tags.slice(0, 2).map(t => `<span class="component-tag">${t}</span>`).join('') : '';
         html += `
-            <div class="component-card" onclick="viewComponent('${comp.type}_${comp.id}')">
-                <h3>${comp.name}</h3>
-                <p class="version">v${comp.version || '1.0.0'}</p>
-                <p class="description">${comp.description || ''}</p>
-                <div class="tags">${tags}</div>
-                <p class="author">By ${comp.author || 'Unknown'}</p>
+            <div class="component-item" onclick="viewComponent('${comp.type}_${comp.id}')">
+                <div class="component-header">
+                    <h3>${comp.name}</h3>
+                    <span class="component-version">v${comp.version || '1.0.0'}</span>
+                </div>
+                <p class="component-description">${comp.description || ''}</p>
+                <div class="component-footer">
+                    <div class="component-tags">${tags}</div>
+                    <div class="component-author">By ${comp.author || 'Unknown'}</div>
+                </div>
             </div>
         `;
     });

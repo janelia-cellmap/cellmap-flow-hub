@@ -4,81 +4,88 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Example Model - CellMapFlow Hub</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
     <link rel="stylesheet" href="style.css">
 </head>
-<body>
-    <header class="header">
-        <div class="container">
-            <h1>🧬 CellMapFlow Hub</h1>
+<body class="bg-dark text-light">
+    <!-- GitHub Style Header -->
+    <div class="app-header">
+        <div class="app-logo">
+            <img src="https://raw.githubusercontent.com/janelia-cellmap/cellmap-flow/refs/heads/main/img/CMFLOW_dark.png"
+                alt="CellMap Flow Hub" />
+            <span style="margin-left: 12px; font-size: 16px; font-weight: 500;">Hub</span>
         </div>
-    </header>
-
-    <nav class="navbar">
-        <div class="container">
-            <a href="index.html" class="logo">← Back</a>
+        <div class="app-actions">
+            <button class="action-btn" onclick="window.history.back()">← Back</button>
         </div>
-    </nav>
+    </div>
 
-    <main class="container">
-        <div class="component-detail">
-            <h1>Example Model</h1>
-            
-            <div class="component-meta">
-                <div class="meta-item">
-                    <strong>Version:</strong> 1.0.0
+    <div class="content-area">
+        <div class="main-content">
+            <div class="component-detail-container">
+                <div class="component-detail-header">
+                    <h1>Example Model</h1>
+                    <span class="badge bg-info">models</span>
                 </div>
-                <div class="meta-item">
-                    <strong>Author:</strong> CellMapFlow Team
+
+                <div class="detail-card">
+                    <div class="detail-row">
+                        <strong>Version:</strong> 1.0.0
+                    </div>
+                    <div class="detail-row">
+                        <strong>Author:</strong> CellMapFlow Team
+                    </div>
+                    <div class="detail-row">
+                        <strong>Type:</strong> models
+                    </div>
                 </div>
-                <div class="meta-item">
-                    <strong>Type:</strong> models
+
+                <p class="component-description-full">A placeholder model for demonstrating CellMapFlow hub integration</p>
+
+                <div class="detail-tags">
+                    <span class="component-tag">example</span> <span class="component-tag">segmentation</span> <span class="component-tag">tutorial</span>
                 </div>
-            </div>
 
-            <p class="description">A placeholder model for demonstrating CellMapFlow hub integration</p>
-
-            <div class="tags">
-                <span class="tag">example</span> <span class="tag">segmentation</span> <span class="tag">tutorial</span>
-            </div>
-
-            <section class="detail-section">
-                <h2>Dependencies</h2>
-                <pre><code>torch>=1.10<br>numpy>=1.20</code></pre>
-            </section>
-
-            <section class="detail-section">
-                <h2>Minimum Requirements</h2>
-                <ul>
-                    <li>CellMapFlow: 1.0.0</li>
-                    <li>Python: 3.8</li>
-                </ul>
-            </section>
-
-            <section class="detail-section">
-                <h2>Documentation</h2>
-                <div class="readme-content">
-                    <p>No documentation available</p>
+                <div class="detail-section">
+                    <h3>Dependencies</h3>
+                    <div class="detail-content">
+                        <code>torch>=1.10<br>numpy>=1.20</code>
+                    </div>
                 </div>
-            </section>
 
-            <section class="detail-section">
-                <h2>Installation</h2>
-                <pre><code># Add to your pipeline
+                <div class="detail-section">
+                    <h3>Minimum Requirements</h3>
+                    <div class="detail-content">
+                        <ul style="margin: 0;">
+                            <li>CellMapFlow: 1.0.0</li>
+                            <li>Python: 3.8</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="detail-section">
+                    <h3>Documentation</h3>
+                    <div class="readme-content">
+                        <p>No documentation available</p>
+                    </div>
+                </div>
+
+                <div class="detail-section">
+                    <h3>Installation</h3>
+                    <div class="detail-content">
+                        <pre><code># Add to your pipeline
 pip install -r requirements.txt
 
 # Use in CellMapFlow
 from cellmap_flow_hub import load_component
 component = load_component('models', 'example_model')</code></pre>
-            </section>
+                    </div>
+                </div>
+            </div>
         </div>
-    </main>
+    </div>
 
-    <footer class="footer">
-        <div class="container">
-            <p>CellMapFlow Hub • <a href="https://github.com/cellmap/cellmap_flow_hub">View on GitHub</a></p>
-        </div>
-    </footer>
-
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     <script src="search.js"></script>
 </body>
 </html>
