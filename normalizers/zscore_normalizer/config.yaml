@@ -1,0 +1,9 @@
+name: Z-Score Normalizer
+description: Standardization using z-score normalization (x - mean) / std
+author: CellMapFlow Team
+version: 1.0.0
+tags: [normalization, standardization, zscore]
+dependencies:
+  - numpy>=1.20
+min_cellmap_flow_version: "1.0.0"
+min_python_version: "3.8"

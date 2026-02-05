@@ -1,0 +1,9 @@
+name: Threshold Postprocessor
+description: Binary thresholding to create segmentation masks
+author: CellMapFlow Team
+version: 1.0.0
+tags: [postprocessing, segmentation, threshold]
+dependencies:
+  - numpy>=1.20
+min_cellmap_flow_version: "1.0.0"
+min_python_version: "3.8"

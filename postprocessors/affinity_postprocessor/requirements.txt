@@ -1,0 +1,5 @@
+mwatershed>=0.1
+scipy>=1.7
+numpy>=1.20
+fastremap>=1.13
+pymorton>=1.0

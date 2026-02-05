@@ -1,0 +1,5 @@
+name: Basic Segmentation Pipeline
+description: Simple pipeline for basic segmentation tasks with normalization, model inference, and instance segmentation
+author: CellMapFlow Team
+version: 1.0.0
+tags: [segmentation, pipeline, basic, tutorial]

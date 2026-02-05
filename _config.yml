@@ -1,0 +1,26 @@
+# GitHub Pages Configuration
+
+# Site metadata
+title: CellMapFlow Hub
+description: Community-driven component registry for CellMapFlow inference pipelines
+url: https://cellmap.github.io/cellmap_flow_hub
+
+# Build settings
+theme: null  # We use custom HTML/CSS
+plugins: []
+
+# Exclude from site
+exclude:
+  - .github
+  - scripts
+  - normalizers
+  - postprocessors
+  - models
+  - pipelines
+  - .gitignore
+  - README.md
+  - DEPLOYMENT.md
+
+# Include generated files
+include:
+  - .nojekyll

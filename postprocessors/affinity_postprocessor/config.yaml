@@ -1,0 +1,12 @@
+name: Affinity Postprocessor
+description: Watershed segmentation using affinities with boundary filtering
+author: CellMapFlow Team
+version: 1.0.0
+tags: [postprocessing, segmentation, affinity, watershed]
+dependencies:
+  - mwatershed>=0.1
+  - scipy>=1.7
+  - numpy>=1.20
+  - fastremap>=1.13
+min_cellmap_flow_version: "1.0.0"
+min_python_version: "3.8"

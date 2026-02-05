@@ -1,0 +1,9 @@
+name: Default Postprocessor
+description: Clips values and scales to uint8 range for visualization
+author: CellMapFlow Team
+version: 1.0.0
+tags: [postprocessing, visualization, scaling]
+dependencies:
+  - numpy>=1.20
+min_cellmap_flow_version: "1.0.0"
+min_python_version: "3.8"

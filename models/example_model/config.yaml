@@ -1,0 +1,10 @@
+name: Example Model
+description: A placeholder model for demonstrating CellMapFlow hub integration
+author: CellMapFlow Team
+version: 1.0.0
+tags: [example, segmentation, tutorial]
+dependencies:
+  - torch>=1.10
+  - numpy>=1.20
+min_cellmap_flow_version: "1.0.0"
+min_python_version: "3.8"

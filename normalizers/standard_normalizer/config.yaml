@@ -1,0 +1,9 @@
+name: Standard Normalizer
+description: Standard normalization with clipping and scaling for image data
+author: CellMapFlow Team
+version: 1.0.0
+tags: [normalization, preprocessing, standard]
+dependencies:
+  - numpy>=1.20
+min_cellmap_flow_version: "1.0.0"
+min_python_version: "3.8"

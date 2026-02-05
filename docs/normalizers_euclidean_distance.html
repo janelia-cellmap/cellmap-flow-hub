@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Euclidean Distance - CellMapFlow Hub</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <h1>🧬 CellMapFlow Hub</h1>
+        </div>
+    </header>
+
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="logo">← Back</a>
+        </div>
+    </nav>
+
+    <main class="container">
+        <div class="component-detail">
+            <h1>Euclidean Distance</h1>
+            
+            <div class="component-meta">
+                <div class="meta-item">
+                    <strong>Version:</strong> 1.0.0
+                </div>
+                <div class="meta-item">
+                    <strong>Author:</strong> CellMapFlow Team
+                </div>
+                <div class="meta-item">
+                    <strong>Type:</strong> normalizers
+                </div>
+            </div>
+
+            <p class="description">Euclidean Distance Transform or Signed Distance Function with optional activation</p>
+
+            <div class="tags">
+                <span class="tag">normalization</span> <span class="tag">distance-transform</span> <span class="tag">edt</span>
+            </div>
+
+            <section class="detail-section">
+                <h2>Dependencies</h2>
+                <pre><code>edt>=2.3<br>numpy>=1.20</code></pre>
+            </section>
+
+            <section class="detail-section">
+                <h2>Minimum Requirements</h2>
+                <ul>
+                    <li>CellMapFlow: 1.0.0</li>
+                    <li>Python: 3.8</li>
+                </ul>
+            </section>
+
+            <section class="detail-section">
+                <h2>Documentation</h2>
+                <div class="readme-content">
+                    # Euclidean Distance Normalizer<br><br>Euclidean Distance Transform (EDT) or Signed Distance Function (SDF) with optional activation functions.<br><br>## Implementation<br><br>This normalizer is implemented in `cellmap_flow/norm/input_normalize.py` as the `EuclideanDistance` class.<br><br>## Usage<br><br>```python<br>from cellmap_flow.norm.input_normalize import EuclideanDistance<br>import numpy as np<br><br># Create normalizer with EDT and tanh activation<br>edt = EuclideanDistance(<br>    anisotropy=50,<br>    type="edt",<br>    activation="tanh"<br>)<br><br># Apply to binary data<br>data = np.random.rand(100, 100, 100) > 0.5<br>result = edt.process(data)<br>```<br><br>## Parameters<br><br>- `anisotropy` (int): Anisotropy factor (default: 50)<br>- `black_border` (bool): Include black border (default: True)<br>- `parallel` (int): Number of parallel threads (default: 5)<br>- `type` (str): "edt" or "sdf" (default: "edt")<br>- `activation` (str): "tanh", "relu", "sigmoid", or None (default: "tanh")<br><br>## Use Cases<br><br>- Distance transforms for boundary analysis<br>- Segmentation preprocessing<br>- Feature distance computation<br>- Activated distance maps for neural networks<br><br>## See Also<br><br>- Source: `cellmap_flow/norm/input_normalize.py:EuclideanDistance`<br>- Requires: `edt` package<br>
+                </div>
+            </section>
+
+            <section class="detail-section">
+                <h2>Installation</h2>
+                <pre><code># Add to your pipeline
+pip install -r requirements.txt
+
+# Use in CellMapFlow
+from cellmap_flow_hub import load_component
+component = load_component('normalizers', 'euclidean_distance')</code></pre>
+            </section>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>CellMapFlow Hub • <a href="https://github.com/cellmap/cellmap_flow_hub">View on GitHub</a></p>
+        </div>
+    </footer>
+
+    <script src="search.js"></script>
+</body>
+</html>

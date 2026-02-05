@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MinMax Normalizer - CellMapFlow Hub</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <h1>🧬 CellMapFlow Hub</h1>
+        </div>
+    </header>
+
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="logo">← Back</a>
+        </div>
+    </nav>
+
+    <main class="container">
+        <div class="component-detail">
+            <h1>MinMax Normalizer</h1>
+            
+            <div class="component-meta">
+                <div class="meta-item">
+                    <strong>Version:</strong> 1.0.0
+                </div>
+                <div class="meta-item">
+                    <strong>Author:</strong> CellMapFlow Team
+                </div>
+                <div class="meta-item">
+                    <strong>Type:</strong> normalizers
+                </div>
+            </div>
+
+            <p class="description">Clips values to a range and normalizes to [0, 1] with optional inversion</p>
+
+            <div class="tags">
+                <span class="tag">normalization</span> <span class="tag">scaling</span> <span class="tag">minmax</span>
+            </div>
+
+            <section class="detail-section">
+                <h2>Dependencies</h2>
+                <pre><code>numpy>=1.20</code></pre>
+            </section>
+
+            <section class="detail-section">
+                <h2>Minimum Requirements</h2>
+                <ul>
+                    <li>CellMapFlow: 1.0.0</li>
+                    <li>Python: 3.8</li>
+                </ul>
+            </section>
+
+            <section class="detail-section">
+                <h2>Documentation</h2>
+                <div class="readme-content">
+                    # MinMax Normalizer<br><br>Clips values to a range and normalizes to [0, 1] with optional inversion.<br><br>## Implementation<br><br>This normalizer is implemented in `cellmap_flow/norm/input_normalize.py` as the `MinMaxNormalizer` class.<br><br>## Usage<br><br>```python<br>from cellmap_flow.norm.input_normalize import MinMaxNormalizer<br>import numpy as np<br><br># Create normalizer<br>normalizer = MinMaxNormalizer(<br>    min_value=0.0,<br>    max_value=255.0,<br>    invert=False<br>)<br><br># Apply to data<br>data = np.random.rand(100, 100, 100) * 255<br>result = normalizer.process(data)<br>```<br><br>## Parameters<br><br>- `min_value` (float): Minimum value for clipping (default: 0.0)<br>- `max_value` (float): Maximum value for clipping (default: 255.0)<br>- `invert` (bool): Invert the result (default: False)<br><br>## Use Cases<br><br>- Standardize image ranges<br>- Normalize 8-bit to float<br>- Invert grayscale images<br>- Scale to common ranges<br><br>## See Also<br><br>- Source: `cellmap_flow/norm/input_normalize.py:MinMaxNormalizer`<br>
+                </div>
+            </section>
+
+            <section class="detail-section">
+                <h2>Installation</h2>
+                <pre><code># Add to your pipeline
+pip install -r requirements.txt
+
+# Use in CellMapFlow
+from cellmap_flow_hub import load_component
+component = load_component('normalizers', 'minmax_normalizer')</code></pre>
+            </section>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>CellMapFlow Hub • <a href="https://github.com/cellmap/cellmap_flow_hub">View on GitHub</a></p>
+        </div>
+    </footer>
+
+    <script src="search.js"></script>
+</body>
+</html>
