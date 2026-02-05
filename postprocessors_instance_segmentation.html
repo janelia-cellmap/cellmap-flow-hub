@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Instance Segmentation - CellMapFlow Hub</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <h1>🧬 CellMapFlow Hub</h1>
+        </div>
+    </header>
+
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="logo">← Back</a>
+        </div>
+    </nav>
+
+    <main class="container">
+        <div class="component-detail">
+            <h1>Instance Segmentation</h1>
+            
+            <div class="component-meta">
+                <div class="meta-item">
+                    <strong>Version:</strong> 1.0.0
+                </div>
+                <div class="meta-item">
+                    <strong>Author:</strong> CellMapFlow Team
+                </div>
+                <div class="meta-item">
+                    <strong>Type:</strong> postprocessors
+                </div>
+            </div>
+
+            <p class="description">Post-processing for instance segmentation with connected components analysis</p>
+
+            <div class="tags">
+                <span class="tag">postprocessing</span> <span class="tag">segmentation</span> <span class="tag">instance</span>
+            </div>
+
+            <section class="detail-section">
+                <h2>Dependencies</h2>
+                <pre><code>numpy>=1.20<br>scipy>=1.7</code></pre>
+            </section>
+
+            <section class="detail-section">
+                <h2>Minimum Requirements</h2>
+                <ul>
+                    <li>CellMapFlow: 1.0.0</li>
+                    <li>Python: 3.8</li>
+                </ul>
+            </section>
+
+            <section class="detail-section">
+                <h2>Documentation</h2>
+                <div class="readme-content">
+                    # Instance Segmentation<br><br>Connected components instance labeling.<br><br>## Implementation<br><br>This postprocessor demonstrates instance segmentation using connected components analysis.<br><br>## Usage<br><br>```python<br>import numpy as np<br>from scipy import ndimage<br><br># Example implementation<br>def instance_segmentation(data, threshold=0.5, min_size=10):<br>    # Threshold predictions<br>    binary = data > threshold<br>    <br>    # Label connected components<br>    labeled, num_features = ndimage.label(binary)<br>    <br>    # Filter small objects<br>    for i in range(1, num_features + 1):<br>        if np.sum(labeled == i) < min_size:<br>            labeled[labeled == i] = 0<br>    <br>    # Re-label<br>    labeled, _ = ndimage.label(labeled > 0)<br>    return labeled<br><br># Apply to predictions<br>data = np.random.rand(100, 100, 100)<br>result = instance_segmentation(data, threshold=0.5, min_size=10)<br>```<br><br>## Parameters<br><br>- `threshold` (float): Probability threshold (default: 0.5)<br>- `min_size` (int): Minimum object size in voxels (default: 10)<br><br>## Use Cases<br><br>- Instance-level segmentation<br>- Object detection from predictions<br>- Filtering small artifacts<br>- Count and measure instances<br><br>## See Also<br><br>- Uses: `scipy.ndimage.label` for connected components<br>
+                </div>
+            </section>
+
+            <section class="detail-section">
+                <h2>Installation</h2>
+                <pre><code># Add to your pipeline
+pip install -r requirements.txt
+
+# Use in CellMapFlow
+from cellmap_flow_hub import load_component
+component = load_component('postprocessors', 'instance_segmentation')</code></pre>
+            </section>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>CellMapFlow Hub • <a href="https://github.com/cellmap/cellmap_flow_hub">View on GitHub</a></p>
+        </div>
+    </footer>
+
+    <script src="search.js"></script>
+</body>
+</html>

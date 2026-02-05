@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Z-Score Normalizer - CellMapFlow Hub</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <h1>🧬 CellMapFlow Hub</h1>
+        </div>
+    </header>
+
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="logo">← Back</a>
+        </div>
+    </nav>
+
+    <main class="container">
+        <div class="component-detail">
+            <h1>Z-Score Normalizer</h1>
+            
+            <div class="component-meta">
+                <div class="meta-item">
+                    <strong>Version:</strong> 1.0.0
+                </div>
+                <div class="meta-item">
+                    <strong>Author:</strong> CellMapFlow Team
+                </div>
+                <div class="meta-item">
+                    <strong>Type:</strong> normalizers
+                </div>
+            </div>
+
+            <p class="description">Standardization using z-score normalization (x - mean) / std</p>
+
+            <div class="tags">
+                <span class="tag">normalization</span> <span class="tag">standardization</span> <span class="tag">zscore</span>
+            </div>
+
+            <section class="detail-section">
+                <h2>Dependencies</h2>
+                <pre><code>numpy>=1.20</code></pre>
+            </section>
+
+            <section class="detail-section">
+                <h2>Minimum Requirements</h2>
+                <ul>
+                    <li>CellMapFlow: 1.0.0</li>
+                    <li>Python: 3.8</li>
+                </ul>
+            </section>
+
+            <section class="detail-section">
+                <h2>Documentation</h2>
+                <div class="readme-content">
+                    # Z-Score Normalizer<br><br>Standard deviation normalization: (x - mean) / std<br><br>## Implementation<br><br>This normalizer is implemented in `cellmap_flow/norm/input_normalize.py` as the `ZScoreNormalizer` class.<br><br>## Usage<br><br>```python<br>from cellmap_flow.norm.input_normalize import ZScoreNormalizer<br>import numpy as np<br><br># Create normalizer<br>normalizer = ZScoreNormalizer(mean=0.0, std=1.0)<br><br># Apply to data<br>data = np.random.randn(100, 100, 100)<br>result = normalizer.process(data)<br>```<br><br>## Parameters<br><br>- `mean` (float): Mean value (default: 0.0)<br>- `std` (float): Standard deviation (default: 1.0)<br><br>## Use Cases<br><br>- Statistical standardization<br>- Prepare data for neural networks<br>- Remove bias and scale variance<br>- Gaussian normalization<br><br>## See Also<br><br>- Source: `cellmap_flow/norm/input_normalize.py:ZScoreNormalizer`<br>
+                </div>
+            </section>
+
+            <section class="detail-section">
+                <h2>Installation</h2>
+                <pre><code># Add to your pipeline
+pip install -r requirements.txt
+
+# Use in CellMapFlow
+from cellmap_flow_hub import load_component
+component = load_component('normalizers', 'zscore_normalizer')</code></pre>
+            </section>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>CellMapFlow Hub • <a href="https://github.com/cellmap/cellmap_flow_hub">View on GitHub</a></p>
+        </div>
+    </footer>
+
+    <script src="search.js"></script>
+</body>
+</html>

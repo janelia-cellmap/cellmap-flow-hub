@@ -1,0 +1,338 @@
+{
+  "normalizers": [
+    {
+      "id": "zscore_normalizer",
+      "type": "normalizers",
+      "path": "normalizers/zscore_normalizer",
+      "name": "Z-Score Normalizer",
+      "description": "Standardization using z-score normalization (x - mean) / std",
+      "author": "CellMapFlow Team",
+      "version": "1.0.0",
+      "tags": [
+        "normalization",
+        "standardization",
+        "zscore"
+      ],
+      "dependencies": [
+        "numpy>=1.20"
+      ],
+      "min_cellmap_flow_version": "1.0.0",
+      "min_python_version": "3.8",
+      "readme": "# Z-Score Normalizer\n\nStandard deviation normalization: (x - mean) / std\n\n## Implementation\n\nThis normalizer is implemented in `cellmap_flow/norm/input_normalize.py` as the `ZScoreNormalizer` class.\n\n## Usage\n\n```python\nfrom cellmap_flow.norm.input_normalize import ZScoreNormalizer\nimport numpy as np\n\n# Create normalizer\nnormalizer = ZScoreNormalizer(mean=0.0, std=1.0)\n\n# Apply to data\ndata = np.random.randn(100, 100, 100)\nresult = normalizer.process(data)\n```\n\n## Parameters\n\n- `mean` (float): Mean value (default: 0.0)\n- `std` (float): Standard deviation (default: 1.0)\n\n## Use Cases\n\n- Statistical standardization\n- Prepare data for neural networks\n- Remove bias and scale variance\n- Gaussian normalization\n\n## See Also\n\n- Source: `cellmap_flow/norm/input_normalize.py:ZScoreNormalizer`\n"
+    },
+    {
+      "id": "standard_normalizer",
+      "type": "normalizers",
+      "path": "normalizers/standard_normalizer",
+      "name": "Standard Normalizer",
+      "description": "Standard normalization with clipping and scaling for image data",
+      "author": "CellMapFlow Team",
+      "version": "1.0.0",
+      "tags": [
+        "normalization",
+        "preprocessing",
+        "standard"
+      ],
+      "dependencies": [
+        "numpy>=1.20"
+      ],
+      "min_cellmap_flow_version": "1.0.0",
+      "min_python_version": "3.8",
+      "readme": "# Standard Normalizer\n\nStandardization with clipping and scaling.\n\n## Implementation\n\nThis normalizer demonstrates basic preprocessing: clipping values and scaling.\n\n## Usage\n\n```python\nimport numpy as np\n\n# Example implementation\ndef standard_normalize(data, clip_min=-1.0, clip_max=1.0, bias=0.0, multiplier=1.0):\n    clipped = np.clip(data, clip_min, clip_max)\n    normalized = clipped * multiplier + bias\n    return normalized\n\n# Apply to data\ndata = np.random.rand(100, 100, 100)\nresult = standard_normalize(data, clip_min=0, clip_max=1)\n```\n\n## Parameters\n\n- `clip_min` (float): Minimum clipping value\n- `clip_max` (float): Maximum clipping value\n- `bias` (float): Bias to add\n- `multiplier` (float): Scaling multiplier\n\n## Use Cases\n\n- Basic data preprocessing\n- Value range normalization\n- Visualization preparation\n- Simple scaling operations\n\n## See Also\n\n- See `DefaultPostprocessor` for similar scaling logic\n"
+    },
+    {
+      "id": "minmax_normalizer",
+      "type": "normalizers",
+      "path": "normalizers/minmax_normalizer",
+      "name": "MinMax Normalizer",
+      "description": "Clips values to a range and normalizes to [0, 1] with optional inversion",
+      "author": "CellMapFlow Team",
+      "version": "1.0.0",
+      "tags": [
+        "normalization",
+        "scaling",
+        "minmax"
+      ],
+      "dependencies": [
+        "numpy>=1.20"
+      ],
+      "min_cellmap_flow_version": "1.0.0",
+      "min_python_version": "3.8",
+      "readme": "# MinMax Normalizer\n\nClips values to a range and normalizes to [0, 1] with optional inversion.\n\n## Implementation\n\nThis normalizer is implemented in `cellmap_flow/norm/input_normalize.py` as the `MinMaxNormalizer` class.\n\n## Usage\n\n```python\nfrom cellmap_flow.norm.input_normalize import MinMaxNormalizer\nimport numpy as np\n\n# Create normalizer\nnormalizer = MinMaxNormalizer(\n    min_value=0.0,\n    max_value=255.0,\n    invert=False\n)\n\n# Apply to data\ndata = np.random.rand(100, 100, 100) * 255\nresult = normalizer.process(data)\n```\n\n## Parameters\n\n- `min_value` (float): Minimum value for clipping (default: 0.0)\n- `max_value` (float): Maximum value for clipping (default: 255.0)\n- `invert` (bool): Invert the result (default: False)\n\n## Use Cases\n\n- Standardize image ranges\n- Normalize 8-bit to float\n- Invert grayscale images\n- Scale to common ranges\n\n## See Also\n\n- Source: `cellmap_flow/norm/input_normalize.py:MinMaxNormalizer`\n"
+    },
+    {
+      "id": "lambda_normalizer",
+      "type": "normalizers",
+      "path": "normalizers/lambda_normalizer",
+      "name": "Lambda Normalizer",
+      "description": "Apply custom normalization using a lambda expression",
+      "author": "CellMapFlow Team",
+      "version": "1.0.0",
+      "tags": [
+        "normalization",
+        "custom",
+        "lambda"
+      ],
+      "dependencies": [
+        "numpy>=1.20"
+      ],
+      "min_cellmap_flow_version": "1.0.0",
+      "min_python_version": "3.8",
+      "readme": "# Lambda Normalizer\n\nApply custom normalization using a lambda expression.\n\n## Implementation\n\nThis normalizer is implemented in `cellmap_flow/norm/input_normalize.py` as the `LambdaNormalizer` class.\n\n## Usage\n\n```python\nfrom cellmap_flow.norm.input_normalize import LambdaNormalizer\nimport numpy as np\n\n# Create normalizer with custom expression\nnormalizer = LambdaNormalizer(expression=\"np.log(x + 1)\")\n\n# Apply to data\ndata = np.random.rand(100, 100, 100)\nresult = normalizer.process(data)\n```\n\n## Parameters\n\n- `expression` (str): Lambda expression (default: \"x\")\n  - Available: `x`, `np.log`, `np.exp`, `np.sqrt`, `np.sin`, etc.\n\n## Use Cases\n\n- Custom transformations\n- Logarithmic scaling\n- Exponential mappings\n- Domain-specific preprocessing\n\n## Examples\n\n```python\n# Logarithmic scaling\nLambdaNormalizer(expression=\"np.log(x + 1)\")\n\n# Power law\nLambdaNormalizer(expression=\"np.power(x, 0.5)\")\n\n# Sigmoid-like\nLambdaNormalizer(expression=\"1 / (1 + np.exp(-x))\")\n```\n\n## See Also\n\n- Source: `cellmap_flow/norm/input_normalize.py:LambdaNormalizer`\n"
+    },
+    {
+      "id": "euclidean_distance",
+      "type": "normalizers",
+      "path": "normalizers/euclidean_distance",
+      "name": "Euclidean Distance",
+      "description": "Euclidean Distance Transform or Signed Distance Function with optional activation",
+      "author": "CellMapFlow Team",
+      "version": "1.0.0",
+      "tags": [
+        "normalization",
+        "distance-transform",
+        "edt"
+      ],
+      "dependencies": [
+        "edt>=2.3",
+        "numpy>=1.20"
+      ],
+      "min_cellmap_flow_version": "1.0.0",
+      "min_python_version": "3.8",
+      "readme": "# Euclidean Distance Normalizer\n\nEuclidean Distance Transform (EDT) or Signed Distance Function (SDF) with optional activation functions.\n\n## Implementation\n\nThis normalizer is implemented in `cellmap_flow/norm/input_normalize.py` as the `EuclideanDistance` class.\n\n## Usage\n\n```python\nfrom cellmap_flow.norm.input_normalize import EuclideanDistance\nimport numpy as np\n\n# Create normalizer with EDT and tanh activation\nedt = EuclideanDistance(\n    anisotropy=50,\n    type=\"edt\",\n    activation=\"tanh\"\n)\n\n# Apply to binary data\ndata = np.random.rand(100, 100, 100) > 0.5\nresult = edt.process(data)\n```\n\n## Parameters\n\n- `anisotropy` (int): Anisotropy factor (default: 50)\n- `black_border` (bool): Include black border (default: True)\n- `parallel` (int): Number of parallel threads (default: 5)\n- `type` (str): \"edt\" or \"sdf\" (default: \"edt\")\n- `activation` (str): \"tanh\", \"relu\", \"sigmoid\", or None (default: \"tanh\")\n\n## Use Cases\n\n- Distance transforms for boundary analysis\n- Segmentation preprocessing\n- Feature distance computation\n- Activated distance maps for neural networks\n\n## See Also\n\n- Source: `cellmap_flow/norm/input_normalize.py:EuclideanDistance`\n- Requires: `edt` package\n"
+    },
+    {
+      "id": "dilate",
+      "type": "normalizers",
+      "path": "normalizers/dilate",
+      "name": "Dilate",
+      "description": "Morphological dilation operation using a cube-shaped structuring element",
+      "author": "CellMapFlow Team",
+      "version": "1.0.0",
+      "tags": [
+        "normalization",
+        "morphology",
+        "dilation"
+      ],
+      "dependencies": [
+        "scikit-image>=0.19",
+        "numpy>=1.20"
+      ],
+      "min_cellmap_flow_version": "1.0.0",
+      "min_python_version": "3.8",
+      "readme": "# Dilate Normalizer\n\nMorphological dilation using a cube-shaped structuring element.\n\n## Implementation\n\nThis normalizer is implemented in `cellmap_flow/norm/input_normalize.py` as the `Dilate` class.\n\n## Usage\n\n```python\nfrom cellmap_flow.norm.input_normalize import Dilate\nimport numpy as np\n\n# Create normalizer\ndilate = Dilate(size=2)\n\n# Apply to data\ndata = np.random.rand(100, 100, 100)\nresult = dilate.process(data)\n```\n\n## Parameters\n\n- `size` (int): Size of the dilation kernel (default: 1)\n\n## Use Cases\n\n- Expand binary masks or features\n- Morphological preprocessing\n- Region growing operations\n\n## See Also\n\n- Source: `cellmap_flow/norm/input_normalize.py:Dilate`\n"
+    }
+  ],
+  "postprocessors": [
+    {
+      "id": "channel_selection",
+      "type": "postprocessors",
+      "path": "postprocessors/channel_selection",
+      "name": "Channel Selection",
+      "description": "Select specific channels from multi-channel output",
+      "author": "CellMapFlow Team",
+      "version": "1.0.0",
+      "tags": [
+        "postprocessing",
+        "channels",
+        "selection"
+      ],
+      "dependencies": [
+        "numpy>=1.20"
+      ],
+      "min_cellmap_flow_version": "1.0.0",
+      "min_python_version": "3.8",
+      "readme": "# Channel Selection\n\nSelect specific channels from multi-channel output.\n\n## Implementation\n\nThis postprocessor is implemented in `cellmap_flow/post/postprocessors.py` as the `ChannelSelection` class.\n\n## Usage\n\n```python\nfrom cellmap_flow.post.postprocessors import ChannelSelection\nimport numpy as np\n\n# Create postprocessor to select channels 0 and 2\npost = ChannelSelection(channels=\"0,2\")\n\n# Apply to multi-channel data\ndata = np.random.rand(5, 100, 100, 100)  # 5 channels\nresult = post.process(data)  # Returns 2 channels\n```\n\n## Parameters\n\n- `channels` (str): Comma-separated channel indices (default: \"0\")\n\n## Use Cases\n\n- Extract specific channels from predictions\n- Reduce output dimensionality\n- Focus on relevant predictions\n- Multi-output model handling\n\n## Properties\n\n- `num_channels`: Number of selected channels\n\n## Examples\n\n```python\n# Select single channel\nChannelSelection(channels=\"0\")\n\n# Select multiple channels\nChannelSelection(channels=\"0,2,4\")\n\n# Select range (if implemented)\nChannelSelection(channels=\"1,3\")\n```\n\n## See Also\n\n- Source: `cellmap_flow/post/postprocessors.py:ChannelSelection`\n"
+    },
+    {
+      "id": "threshold_postprocessor",
+      "type": "postprocessors",
+      "path": "postprocessors/threshold_postprocessor",
+      "name": "Threshold Postprocessor",
+      "description": "Binary thresholding to create segmentation masks",
+      "author": "CellMapFlow Team",
+      "version": "1.0.0",
+      "tags": [
+        "postprocessing",
+        "segmentation",
+        "threshold"
+      ],
+      "dependencies": [
+        "numpy>=1.20"
+      ],
+      "min_cellmap_flow_version": "1.0.0",
+      "min_python_version": "3.8",
+      "readme": "# Threshold Postprocessor\n\nBinary thresholding to create segmentation masks.\n\n## Implementation\n\nThis postprocessor is implemented in `cellmap_flow/post/postprocessors.py` as the `ThresholdPostprocessor` class.\n\n## Usage\n\n```python\nfrom cellmap_flow.post.postprocessors import ThresholdPostprocessor\nimport numpy as np\n\n# Create postprocessor\npost = ThresholdPostprocessor(threshold=0.5)\n\n# Apply to predictions\ndata = np.random.rand(100, 100, 100)\nresult = post.process(data)  # Returns uint8 binary mask\n```\n\n## Parameters\n\n- `threshold` (float): Threshold value (default: 0.5)\n\n## Use Cases\n\n- Create binary masks from predictions\n- Probability to segmentation conversion\n- Simple thresholding-based segmentation\n- Foreground/background separation\n\n## Properties\n\n- `is_segmentation`: True (produces segmentation masks)\n\n## See Also\n\n- Source: `cellmap_flow/post/postprocessors.py:ThresholdPostprocessor`\n"
+    },
+    {
+      "id": "morton_segmentation_relabeling",
+      "type": "postprocessors",
+      "path": "postprocessors/morton_segmentation_relabeling",
+      "name": "Morton Segmentation Relabeling",
+      "description": "Relabel segmentation based on Morton order for improved continuity across blocks",
+      "author": "CellMapFlow Team",
+      "version": "1.0.0",
+      "tags": [
+        "postprocessing",
+        "segmentation",
+        "blockwise",
+        "relabeling"
+      ],
+      "dependencies": [
+        "pymorton>=1.0",
+        "numpy>=1.20"
+      ],
+      "min_cellmap_flow_version": "1.0.0",
+      "min_python_version": "3.8",
+      "readme": "# Morton Segmentation Relabeling\n\nRelabel segmentation based on Morton order for improved ID continuity across blocks.\n\n## Implementation\n\nThis postprocessor is implemented in `cellmap_flow/post/postprocessors.py` as the `MortonSegmentationRelabeling` class.\n\n## Usage\n\n```python\nfrom cellmap_flow.post.postprocessors import MortonSegmentationRelabeling\nimport numpy as np\n\n# Create postprocessor\npost = MortonSegmentationRelabeling(channel=0)\n\n# Apply during blockwise processing\ndata = np.random.randint(0, 1000, (100, 100, 100))\nresult = post.process(data, chunk_corner=[0, 0, 0], chunk_num_voxels=100000)\n```\n\n## Parameters\n\n- `channel` (int): Channel to relabel (default: 0)\n\n## Use Cases\n\n- Blockwise processing with consistent IDs\n- Large-scale segmentation\n- Chunked processing\n- Morton order encoding for spatial locality\n\n## Properties\n\n- `is_segmentation`: True\n- Uses Morton order for ID space filling curves\n\n## Technical Details\n\n- Encodes chunk position via Morton order (Z-order curve)\n- Ensures IDs don't conflict across blocks\n- Maintains spatial proximity in ID space\n\n## See Also\n\n- Source: `cellmap_flow/post/postprocessors.py:MortonSegmentationRelabeling`\n- Requires: `pymorton`, `fastremap`\n"
+    },
+    {
+      "id": "affinity_postprocessor",
+      "type": "postprocessors",
+      "path": "postprocessors/affinity_postprocessor",
+      "name": "Affinity Postprocessor",
+      "description": "Watershed segmentation using affinities with boundary filtering",
+      "author": "CellMapFlow Team",
+      "version": "1.0.0",
+      "tags": [
+        "postprocessing",
+        "segmentation",
+        "affinity",
+        "watershed"
+      ],
+      "dependencies": [
+        "mwatershed>=0.1",
+        "scipy>=1.7",
+        "numpy>=1.20",
+        "fastremap>=1.13"
+      ],
+      "min_cellmap_flow_version": "1.0.0",
+      "min_python_version": "3.8",
+      "readme": "# Affinity Postprocessor\n\nWatershed segmentation using affinity maps with boundary filtering.\n\n## Implementation\n\nThis postprocessor is implemented in `cellmap_flow/post/postprocessors.py` as the `AffinityPostprocessor` class.\n\n## Usage\n\n```python\nfrom cellmap_flow.post.postprocessors import AffinityPostprocessor\nimport numpy as np\n\n# Create postprocessor\npost = AffinityPostprocessor(\n    bias=0.0,\n    neighborhood=\"[[1,0,0], [0,1,0], [0,0,1], [3,0,0], [0,3,0], [0,0,3]]\"\n)\n\n# Apply to affinity maps\ndata = np.random.rand(6, 100, 100, 100)  # 6 affinity channels\nresult = post.process(data, chunk_num_voxels=1000000, chunk_corner=[0, 0, 0])\n```\n\n## Parameters\n\n- `bias` (float): Bias for filtering boundaries (default: 0.0)\n- `neighborhood` (str): JSON array of offset vectors (default: 3-neighborhood)\n\n## Use Cases\n\n- Segmentation from affinity predictions\n- Watershed algorithm\n- Advanced boundary detection\n- Multi-scale segmentation\n\n## Properties\n\n- `is_segmentation`: True\n- `num_channels`: 1 (outputs single segmentation map)\n\n## Technical Details\n\n- Uses Mean Weighted Watershed (mwatershed)\n- Filters fragments based on mean affinity\n- Relabels using Morton order for blockwise consistency\n- Supports exact (uint64) or approximate (uint16) IDs\n\n## See Also\n\n- Source: `cellmap_flow/post/postprocessors.py:AffinityPostprocessor`\n- Requires: `mwatershed`, `fastremap`, `scipy`\n"
+    },
+    {
+      "id": "label_postprocessor",
+      "type": "postprocessors",
+      "path": "postprocessors/label_postprocessor",
+      "name": "Label Postprocessor",
+      "description": "Connected component labeling to assign unique IDs to segmented regions",
+      "author": "CellMapFlow Team",
+      "version": "1.0.0",
+      "tags": [
+        "postprocessing",
+        "segmentation",
+        "labeling",
+        "connected-components"
+      ],
+      "dependencies": [
+        "scipy>=1.7",
+        "numpy>=1.20"
+      ],
+      "min_cellmap_flow_version": "1.0.0",
+      "min_python_version": "3.8",
+      "readme": "# Label Postprocessor\n\nConnected component labeling to assign unique IDs to segmented regions.\n\n## Implementation\n\nThis postprocessor is implemented in `cellmap_flow/post/postprocessors.py` as the `LabelPostprocessor` class.\n\n## Usage\n\n```python\nfrom cellmap_flow.post.postprocessors import LabelPostprocessor\nimport numpy as np\n\n# Create postprocessor\npost = LabelPostprocessor(channel=0)\n\n# Apply to binary mask\ndata = np.random.rand(100, 100, 100) > 0.5\nresult = post.process(data)  # Each region gets unique ID\n```\n\n## Parameters\n\n- `channel` (int): Channel to label (default: 0)\n\n## Use Cases\n\n- Assign unique IDs to each object\n- Instance segmentation\n- Region counting\n- Connected component analysis\n\n## Properties\n\n- `is_segmentation`: True (produces instance segmentation)\n\n## See Also\n\n- Source: `cellmap_flow/post/postprocessors.py:LabelPostprocessor`\n- Uses: `scipy.ndimage.label` for connected components\n"
+    },
+    {
+      "id": "lambda_postprocessor",
+      "type": "postprocessors",
+      "path": "postprocessors/lambda_postprocessor",
+      "name": "Lambda Postprocessor",
+      "description": "Apply custom post-processing using a lambda expression",
+      "author": "CellMapFlow Team",
+      "version": "1.0.0",
+      "tags": [
+        "postprocessing",
+        "custom",
+        "lambda"
+      ],
+      "dependencies": [
+        "numpy>=1.20"
+      ],
+      "min_cellmap_flow_version": "1.0.0",
+      "min_python_version": "3.8",
+      "readme": "# Lambda Postprocessor\n\nApply custom post-processing using a lambda expression.\n\n## Implementation\n\nThis postprocessor is implemented in `cellmap_flow/post/postprocessors.py` as the `LambdaPostprocessor` class.\n\n## Usage\n\n```python\nfrom cellmap_flow.post.postprocessors import LambdaPostprocessor\nimport numpy as np\n\n# Create postprocessor with custom expression\npost = LambdaPostprocessor(expression=\"x > 0.5\")\n\n# Apply to predictions\ndata = np.random.rand(100, 100, 100)\nresult = post.process(data)  # Returns binary result\n```\n\n## Parameters\n\n- `expression` (str): Lambda expression (default: \"x\")\n  - Available: `x`, `np.log`, `np.exp`, `np.sqrt`, comparison operators, etc.\n\n## Use Cases\n\n- Custom post-processing operations\n- Complex thresholding rules\n- Domain-specific transformations\n- Multi-step processing chains\n\n## Examples\n\n```python\n# Binary thresholding\nLambdaPostprocessor(expression=\"x > 0.5\")\n\n# Inversion\nLambdaPostprocessor(expression=\"1 - x\")\n\n# Logarithmic scaling\nLambdaPostprocessor(expression=\"np.log(x + 1)\")\n\n# Complex logic\nLambdaPostprocessor(expression=\"(x > 0.3) & (x < 0.7)\")\n```\n\n## See Also\n\n- Source: `cellmap_flow/post/postprocessors.py:LambdaPostprocessor`\n"
+    },
+    {
+      "id": "default_postprocessor",
+      "type": "postprocessors",
+      "path": "postprocessors/default_postprocessor",
+      "name": "Default Postprocessor",
+      "description": "Clips values and scales to uint8 range for visualization",
+      "author": "CellMapFlow Team",
+      "version": "1.0.0",
+      "tags": [
+        "postprocessing",
+        "visualization",
+        "scaling"
+      ],
+      "dependencies": [
+        "numpy>=1.20"
+      ],
+      "min_cellmap_flow_version": "1.0.0",
+      "min_python_version": "3.8",
+      "readme": "# Default Postprocessor\n\nClips values and scales to uint8 range for visualization.\n\n## Implementation\n\nThis postprocessor is implemented in `cellmap_flow/post/postprocessors.py` as the `DefaultPostprocessor` class.\n\n## Usage\n\n```python\nfrom cellmap_flow.post.postprocessors import DefaultPostprocessor\nimport numpy as np\n\n# Create postprocessor\npost = DefaultPostprocessor(\n    clip_min=-1.0,\n    clip_max=1.0,\n    bias=1.0,\n    multiplier=127.5\n)\n\n# Apply to predictions\ndata = np.random.randn(100, 100, 100)\nresult = post.process(data)  # Returns uint8\n```\n\n## Parameters\n\n- `clip_min` (float): Minimum clipping value (default: -1.0)\n- `clip_max` (float): Maximum clipping value (default: 1.0)\n- `bias` (float): Bias value (default: 1.0)\n- `multiplier` (float): Scale multiplier (default: 127.5)\n\n## Use Cases\n\n- Prepare predictions for visualization\n- Scale float predictions to 8-bit\n- Display network outputs\n- Visualization preprocessing\n\n## See Also\n\n- Source: `cellmap_flow/post/postprocessors.py:DefaultPostprocessor`\n"
+    },
+    {
+      "id": "instance_segmentation",
+      "type": "postprocessors",
+      "path": "postprocessors/instance_segmentation",
+      "name": "Instance Segmentation",
+      "description": "Post-processing for instance segmentation with connected components analysis",
+      "author": "CellMapFlow Team",
+      "version": "1.0.0",
+      "tags": [
+        "postprocessing",
+        "segmentation",
+        "instance"
+      ],
+      "dependencies": [
+        "numpy>=1.20",
+        "scipy>=1.7"
+      ],
+      "min_cellmap_flow_version": "1.0.0",
+      "min_python_version": "3.8",
+      "readme": "# Instance Segmentation\n\nConnected components instance labeling.\n\n## Implementation\n\nThis postprocessor demonstrates instance segmentation using connected components analysis.\n\n## Usage\n\n```python\nimport numpy as np\nfrom scipy import ndimage\n\n# Example implementation\ndef instance_segmentation(data, threshold=0.5, min_size=10):\n    # Threshold predictions\n    binary = data > threshold\n    \n    # Label connected components\n    labeled, num_features = ndimage.label(binary)\n    \n    # Filter small objects\n    for i in range(1, num_features + 1):\n        if np.sum(labeled == i) < min_size:\n            labeled[labeled == i] = 0\n    \n    # Re-label\n    labeled, _ = ndimage.label(labeled > 0)\n    return labeled\n\n# Apply to predictions\ndata = np.random.rand(100, 100, 100)\nresult = instance_segmentation(data, threshold=0.5, min_size=10)\n```\n\n## Parameters\n\n- `threshold` (float): Probability threshold (default: 0.5)\n- `min_size` (int): Minimum object size in voxels (default: 10)\n\n## Use Cases\n\n- Instance-level segmentation\n- Object detection from predictions\n- Filtering small artifacts\n- Count and measure instances\n\n## See Also\n\n- Uses: `scipy.ndimage.label` for connected components\n"
+    }
+  ],
+  "models": [
+    {
+      "id": "example_model",
+      "type": "models",
+      "path": "models/example_model",
+      "name": "Example Model",
+      "description": "A placeholder model for demonstrating CellMapFlow hub integration",
+      "author": "CellMapFlow Team",
+      "version": "1.0.0",
+      "tags": [
+        "example",
+        "segmentation",
+        "tutorial"
+      ],
+      "dependencies": [
+        "torch>=1.10",
+        "numpy>=1.20"
+      ],
+      "min_cellmap_flow_version": "1.0.0",
+      "min_python_version": "3.8",
+      "readme": null
+    }
+  ],
+  "pipelines": [
+    {
+      "id": "basic_segmentation",
+      "type": "pipelines",
+      "path": "pipelines/basic_segmentation",
+      "name": "Basic Segmentation Pipeline",
+      "description": "Simple pipeline for basic segmentation tasks with normalization, model inference, and instance segmentation",
+      "author": "CellMapFlow Team",
+      "version": "1.0.0",
+      "tags": [
+        "segmentation",
+        "pipeline",
+        "basic",
+        "tutorial"
+      ],
+      "readme": null
+    }
+  ]
+}
